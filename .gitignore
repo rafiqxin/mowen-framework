@@ -1,0 +1,9 @@
+# Private study material lives outside public repo.
+*.json
+*.zip
+*.doc
+*.docx
+*.pdf
+assets/figures/
+private/
+*.webp

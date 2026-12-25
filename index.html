@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f5f2eb">
+  <title>墨问 · 期末复习</title>
+  <meta name="description" content="墨问：公开复习框架。私有题库与学习记录保存在本机。">
+  <meta property="og:title" content="墨问 · 期末复习">
+  <meta property="og:description" content="公开复习框架 · 本地导入题库。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://rafiqxin.github.io/mowen-framework/">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="app/app.css">
+  <link rel="stylesheet" href="app/theme.css">
+</head>
+<body class="mowen-v2">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <section id="bank-tools" aria-label="本地题库">
+    <span id="bank-status" role="status">正在读取本机题库…</span>
+    <label class="bank-button" for="bank-file">导入私有题库</label>
+    <input id="bank-file" type="file" accept=".json,application/json" hidden>
+    <button type="button" class="bank-button" id="bank-demo" hidden>切换至演示</button>
+  </section>
+  <div id="app"></div>
+  <div id="overlay-root"></div>
+  <div id="toast-root" class="toast-root" role="status" aria-live="polite"></div>
+  <noscript>
+    <div class="noscript">
+      <h1>墨问 · 期末复习</h1>
+      <p>这个页面需要 JavaScript 才能运行。请启用浏览器的 JavaScript 后重新打开。</p>
+    </div>
+  </noscript>
+
+  <script src="app/icons.js"></script>
+  <script src="app/utils.js"></script>
+  
+  <script src="app/explain.js"></script>
+  <script src="app/data.js"></script>
+  <script src="app/bank.js"></script>
+  <script src="app/store.js"></script>
+  <script src="app/components.js"></script>
+  <script src="app/views/home.js"></script>
+  <script src="app/views/library.js"></script>
+  <script src="app/views/practice.js"></script>
+  <script src="app/views/quiz.js"></script>
+  <script src="app/views/review.js"></script>
+  <script src="app/views/insights.js"></script>
+  <script src="app/app.js"></script>
+</body>
+</html>
