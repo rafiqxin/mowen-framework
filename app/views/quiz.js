@@ -203,13 +203,20 @@
         feedback = '<div class="quiz-feedback is-bad"><span class="qf-icon">' + M.icon('x') + '</span><div><strong>答错了</strong><p>已加入错题本，之后组卷会按概率复现。</p></div></div>';
       }
       h += feedback;
-      h += M.Explain.render(q, {
+      const explanation = M.Explain.render(q, {
         result: result,
         userResponse: ans.response,
         showSource: false,
         linkKnowledge: false,
         compact: false
       });
+      if (isSelf(q)) {
+        h += explanation;
+      } else {
+        const built = M.Explain.build(q);
+        h += '<div class="ed-core"><h3>核心解释</h3><p>' + M.lines(built.core) + '</p></div>';
+        h += '<details class="ed-explain"><summary><span>完整解析与知识依据</span><span class="ed-disclosure" aria-hidden="true">＋</span></summary>' + explanation + '</details>';
+      }
     }
 
     // 底部操作
