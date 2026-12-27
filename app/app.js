@@ -178,7 +178,7 @@ window.MOWEN_BANK.ready.then(function () {
     const theme = M.Store.state().theme;
     let nav = '';
     NAV.forEach(function (n) {
-      nav += '<a class="nav-link ' + (n.name === active ? 'is-active' : '') + '" href="' + n.href + '">' + n.label +
+      nav += '<a class="nav-link ' + (n.name === active ? 'is-active' : '') + '" href="' + n.href + '"' + (n.name === active ? ' aria-current="page"' : '') + '>' + n.label +
         (n.name === 'review' && wrong ? '<span class="nav-badge">' + wrong + '</span>' : '') + '</a>';
     });
     return '<header class="site-header"><div class="header-inner">' +
@@ -197,7 +197,7 @@ window.MOWEN_BANK.ready.then(function () {
     const wrong = M.Store.stats().wrongCount;
     let h = '<nav class="bottom-nav" aria-label="移动端导航">';
     NAV.forEach(function (n) {
-      h += '<a class="bottom-link ' + (n.name === active ? 'is-active' : '') + '" href="' + n.href + '">' + M.icon(n.icon) + '<span>' + n.label + '</span>' + (n.name === 'review' && wrong ? '<i class="bottom-dot"></i>' : '') + '</a>';
+      h += '<a class="bottom-link ' + (n.name === active ? 'is-active' : '') + '" href="' + n.href + '"' + (n.name === active ? ' aria-current="page"' : '') + '>' + M.icon(n.icon) + '<span>' + n.label + '</span>' + (n.name === 'review' && wrong ? '<i class="bottom-dot"></i>' : '') + '</a>';
     });
     h += '</nav>';
     return h;
@@ -229,6 +229,7 @@ window.MOWEN_BANK.ready.then(function () {
     opts = opts || {};
     const y = window.scrollY;
     const route = state.route;
+    document.body.classList.toggle('is-quiz-route', route.name === 'quiz');
     M.Quiz.stopTimer();
     if (route.name === 'quiz') {
       const s = M.Quiz.ensure(state);

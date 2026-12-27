@@ -4,6 +4,12 @@
   const status = document.getElementById('bank-status');
   const input = document.getElementById('bank-file');
   const clear = document.getElementById('bank-demo');
+  const importButton = document.getElementById('bank-import');
+  const tools = document.getElementById('bank-tools');
+  function setBusy(on) {
+    input.disabled = importButton.disabled = clear.disabled = on;
+    tools.setAttribute('aria-busy', String(on));
+  }
   const DB = 'mowen-private-bank-v1', STORE = 'banks', KEY = 'active';
   const bank = window.MOWEN_BANK = { isDemo: true, validate: validate, ready: null };
   let dbPromise;
@@ -69,6 +75,7 @@
       t.onerror = t.onabort = () => reject(t.error || Error('保存失败'));
     });
   }
+  setBusy(true);
   bank.ready = read().then(data => {
     if (data) {
       window.MOWEN_DATA = validate(data);
@@ -76,22 +83,25 @@
       clear.hidden = false;
       status.textContent = '私有题库 · '+data.questions.length+' 题 · 仅保存在本机';
     } else status.textContent = '公开演示 · 尚未导入私有题库';
-  }).catch(() => { status.textContent = '演示模式 · 无法读取本机题库，请重新导入（原记录未清除）'; });
+  }).catch(() => { status.textContent = '演示模式 · 无法读取本机题库，请重新导入（原记录未清除）'; }).finally(() => setBusy(false));
+  importButton.addEventListener('click', () => input.click());
   input.addEventListener('change',async () => {
     const file = input.files && input.files[0];
     if (!file) return;
-    input.disabled = true;
+    setBusy(true);
     try {
       if (file.size > 25*1024*1024) throw Error('题库文件超过 25 MB');
       const data = validate(JSON.parse(await file.text()));
+      if (!bank.isDemo && !confirm('替换当前本机题库？原题库文件及已有学习记录不会删除。')) return;
       await write(data);
       status.textContent = '导入成功，正在重新加载…';
       location.reload();
     } catch(e) { status.textContent = '导入未完成：'+(e.message || '本机存储失败')+'。之前的题库未替换。'; }
-    finally {input.disabled = false; input.value = '';}
+    finally { setBusy(false); input.value = ''; }
   });
   clear.addEventListener('click', async () => {
     if (!confirm('移除本机导入的题库并进入演示模式？原题库文件和学习记录不会被删除，可以重新导入。')) return;
-    try { await write(null); location.reload(); } catch(e) {status.textContent='未能移除本机题库，请稍后再试。';}
+    setBusy(true);
+    try { await write(null); location.reload(); } catch(e) {status.textContent='未能移除本机题库，请稍后再试。';} finally {setBusy(false);}
   });
 })();
